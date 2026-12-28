@@ -1,0 +1,23 @@
+services:
+  rss-feed-parser:
+    build: .
+    container_name: rss-feed-parser
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      GOMEMLIMIT: 48MiB
+    volumes:
+      - rss-state:/data
+    mem_limit: 64m
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "3"
+
+volumes:
+  rss-state:
